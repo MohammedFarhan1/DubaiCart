@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { formatCurrency } from '@/lib/utils'
-import { StatsCard } from '@/components/admin/StatsCard'
+import StatsCard from '@/components/admin/StatsCard'
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   BarChart, Bar, PieChart, Pie, Cell, Legend
@@ -97,12 +97,12 @@ export default function AdminReportsPage() {
 
       {/* KPI cards */}
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-        <StatsCard title="Total Revenue" value={formatCurrency(stats.revenue)} icon={DollarSign} trend={12} />
-        <StatsCard title="Total Orders" value={stats.orders.toLocaleString()} icon={ShoppingBag} trend={8} />
-        <StatsCard title="Avg. Order Value" value={formatCurrency(stats.avgOrder)} icon={TrendingUp} trend={3} />
-        <StatsCard title="Registered Users" value={stats.users.toLocaleString()} icon={Users} trend={15} />
-        <StatsCard title="Active Sellers" value={stats.sellers.toLocaleString()} icon={Store} trend={5} />
-        <StatsCard title="Total Products" value={stats.products.toLocaleString()} icon={Package} trend={10} />
+        <StatsCard title="Total Revenue" value={formatCurrency(stats.revenue)} icon={DollarSign} change={12} />
+        <StatsCard title="Total Orders" value={stats.orders.toLocaleString()} icon={ShoppingBag} change={8} />
+        <StatsCard title="Avg. Order Value" value={formatCurrency(stats.avgOrder)} icon={TrendingUp} change={3} />
+        <StatsCard title="Registered Users" value={stats.users.toLocaleString()} icon={Users} change={15} />
+        <StatsCard title="Active Sellers" value={stats.sellers.toLocaleString()} icon={Store} change={5} />
+        <StatsCard title="Total Products" value={stats.products.toLocaleString()} icon={Package} change={10} />
       </div>
 
       {/* Revenue chart */}
