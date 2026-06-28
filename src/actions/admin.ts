@@ -31,7 +31,7 @@ export async function createSellerAccount(formData: FormData) {
 
   // 2. Wait briefly for the trigger to create the profile, then set role
   await new Promise((r) => setTimeout(r, 500))
-  await admin.from('profiles').update({ role: 'seller', full_name }).eq('id', userId)
+  await admin.from('profiles').update({ role: 'seller' as any, full_name }).eq('id', userId)
 
   // 3. Create the seller record, immediately active
   const slug = slugify(business_name) + '-' + Date.now()
